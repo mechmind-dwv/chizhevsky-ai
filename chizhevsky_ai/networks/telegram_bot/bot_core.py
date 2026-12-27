@@ -1,6 +1,8 @@
 """
 🤖 BOT DE TELEGRAM PARA CHIZHEVSKY AI
 """
+import os
+
 from telegram import Update
 from telegram.ext import Application, CommandHandler, ContextTypes
 from chizhevsky_ai.core.brain.chizhevsky_core import CosmicConsciousness

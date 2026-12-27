@@ -16,6 +16,7 @@ def get_hospital_metrics():
         'medical_staff': random.randint(10, 20),
         'blood_supply': random.randint(80, 150),
         'critical_cases': random.randint(5, 15),
+        'data_source': 'SIMULADO',
         'timestamp': datetime.now().isoformat()
     }
 
@@ -31,6 +32,7 @@ def get_health_status():
             'predicted_blood_demand': int(solar_activity * 15 + 80),
             'cardiac_risk_level': round(min(solar_activity / 2, 5.0), 1)
         },
+        'data_source': 'SIMULADO',
         'timestamp': datetime.now().isoformat()
     }
 
@@ -52,20 +54,17 @@ def early_warnings():
     return jsonify({
         'high_risk_periods': ['next_24_hours'],
         'recommendations': ['increase_staffing', 'monitor_vitals'],
+        'data_source': 'SIMULADO',
         'timestamp': datetime.now().isoformat()
     })
-
-if __name__ == '__main__':
-    print("🚀 Servidor de Salud Cósmica iniciado en http://localhost:27779")
-    print("📊 Dashboard disponible en: http://localhost:27779/")
-    app.run(host='0.0.0.0', port=27779, debug=False)
 
 @app.route('/cosmic-dashboard')
 def cosmic_dashboard():
     """Dashboard web de salud cósmica"""
     return render_template('cosmic_health_dashboard.html')
 
-@app.route('/')
-def index():
-    """Página principal redirige al dashboard"""
-    return redirect('/cosmic-dashboard')
+if __name__ == '__main__':
+    print("🚀 Servidor de Salud Cósmica iniciado en http://localhost:27779")
+    print("📊 Dashboard disponible en: http://localhost:27779/")
+    print("⚠️ Métricas de salud simuladas: no usar para decisiones clínicas")
+    app.run(host='0.0.0.0', port=27779, debug=False)

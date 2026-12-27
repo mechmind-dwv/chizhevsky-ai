@@ -4,7 +4,10 @@
 Script principal para ejecutar el sistema Chizhevsky AI completo
 """
 import logging
+import os
 from chizhevsky_ai.integrator_chizhevsky import ChizhevskyIntegrator
+
+os.makedirs('logs', exist_ok=True)
 
 # Configurar logging
 logging.basicConfig(
@@ -35,12 +38,13 @@ def main():
     print("📊 REPORTE COMPLETO CHIZHEVSKY AI")
     print(f"🕐 Timestamp: {report['timestamp']}")
     print(f"📈 Ciclos históricos analizados: {report['historical_analysis']['total_cycles_analyzed']}")
-    print(f"🔗 Correlación promedio: {report['historical_analysis']['average_correlation']:.2%}")
+    print(f"🔗 Correlación promedio del dataset ilustrativo precargado: {report['historical_analysis']['average_correlation']:.2%} (no es una validación)")
     
     print("\n🌞 ACTIVIDAD SOLAR ACTUAL")
     print(f"   Manchas solares: {report['current_activity']['sunspots']}")
     print(f"   Fulguraciones: {report['current_activity']['solar_flares']}")
     print(f"   Estado: {report['current_activity']['status']}")
+    print(f"   Fuente de datos: {report['current_activity'].get('data_source', 'DESCONOCIDA')}")
     
     print("\n🔮 PREDICCIONES FUTURAS")
     for prediction in report['future_predictions']:

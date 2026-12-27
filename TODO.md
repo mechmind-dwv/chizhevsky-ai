@@ -1,0 +1,42 @@
+# TODO — Chizhevsky AI
+
+Lista viva de trabajo. El README conserva la visión; este fichero guarda el
+estado comprobado y el siguiente paso de cada pieza.
+
+## Hecho en el arreglo de arranque honesto
+
+- [x] Corregir los imports relativos del integrador.
+- [x] Añadir `python-dotenv` a `requirements.txt`.
+- [x] Quitar la ruta raíz duplicada del servidor de salud cósmica.
+- [x] Etiquetar los datos simulados como `SIMULADO` en monitor, salud y reporte.
+- [x] Impedir alertas de Telegram generadas desde datos simulados.
+- [x] Añadir pruebas de humo de arranque y etiquetas.
+- [x] Documentar arquitectura, roadmap y seguridad sin tocar el README.
+- [x] Añadir Dependabot para Python y GitHub Actions.
+
+## Siguiente paso
+
+- [ ] Pegar `.github/workflows/ci.yml` a mano si la app de GitHub no permite
+      empujar workflows, y comprobar la primera corrida en verde.
+- [ ] Elegir una sola entrada viva y marcar las variantes `sistema_*`
+      duplicadas como archivo histórico o retirar las corruptas.
+- [ ] Sustituir las correlaciones históricas precargadas por un dataset con
+      fuente, fecha y método, o mantenerlas solo como ejemplo ilustrativo.
+- [ ] Separar en el código observación, simulación e hipótesis con tipos o
+      campos obligatorios de fuente.
+- [ ] Preregistrar cualquier contraste Sol–Campo–Vida antes de mirar los
+      datos: ventana, lag, controles y criterio de refutación.
+- [ ] Revisar dependencias antiguas y fijar versiones compatibles con la
+      versión de Python soportada.
+- [ ] Retirar del árbol logs y `*.egg-info` versionados, conservando solo lo
+      que tenga intención.
+- [ ] Añadir autenticación y límites antes de exponer cualquier servidor
+      fuera de localhost.
+- [ ] Decidir si FastAPI, P2P, wavelet, Granger y JWT entran en el roadmap
+      como construcción nueva o salen de la descripción pública.
+
+## Regla de la casa
+
+Crear para refutar: ningún número se presenta como descubrimiento si nació
+simulado, precargado o elegido al azar. Dato real, simulación e hipótesis
+viajan siempre etiquetados.
