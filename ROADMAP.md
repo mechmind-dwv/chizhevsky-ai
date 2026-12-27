@@ -45,7 +45,8 @@ Objetivo: crear para refutar.
 Objetivo: exponer solo lo que ya sea fiable.
 
 - [x] API con autenticación, límites y registro seguro.
-- Bot de Telegram con comandos reales y fuente en cada respuesta.
+- [x] Bot de Telegram con comandos reales y fuente en cada respuesta
+      (`scripts/bot_telegram.py --resumen` en Actions).
 - Despliegue reproducible y copias de seguridad probadas.
 
 ## Fuera de alcance hasta decidirlo
