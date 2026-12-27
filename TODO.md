@@ -33,6 +33,17 @@ estado comprobado y el siguiente paso de cada pieza.
       `.gitignore` para logs rotados.
 - [ ] Añadir autenticación y límites antes de exponer cualquier servidor
       fuera de localhost.
+- [ ] Cotejo de arquitectura hecho en `ARQUITECTURA.md`: la estructura del
+      README vive como embrión dentro del paquete `chizhevsky_ai/`; no mover
+      a carpetas de raíz. Huecos verdaderos: datos versionados con fuente,
+      API con autenticación, P2P, cifrado real, análisis estadístico
+      reproducible y suites de tests por capa.
+- [ ] Sustituir `cosmic_crypto.py` (base64 con clave predecible) por cifrado
+      real de una biblioteca auditada o retirar la promesa de cifrado.
+- [x] Crear `data/` con registro reproducible NOAA/SILSO/DONKI y procedencia
+      por observación; la base local no se versiona.
+- [ ] Panel que distinga observación, previsión, simulación e hipótesis
+      leyendo del registro, no de valores sueltos.
 - [ ] Decidir si FastAPI, P2P, wavelet, Granger y JWT entran en el roadmap
       como construcción nueva o salen de la descripción pública.
 

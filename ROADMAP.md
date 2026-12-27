@@ -23,8 +23,9 @@ Objetivo: separar lo vivo de la arqueología de taller sin borrar intención.
 
 Objetivo: medir antes de interpretar.
 
-- Fuentes reales con marca temporal: NOAA Kp, NASA DONKI y SILSO.
-- Registro local reproducible con fuente, versión y huecos de datos.
+- [x] Fuentes reales con marca temporal: NOAA Kp, NASA DONKI y SILSO.
+- [x] Registro local reproducible con fuente, versión y huecos de datos
+      (`chizhevsky_ai/data_registry.py`, `scripts/registrar_fuentes.py`).
 - Aeroionización, campo eléctrico y ritmos circadianos solo cuando exista
   sensor o fuente comprobable.
 - Panel que distinga observación, previsión, simulación e hipótesis.
@@ -42,7 +43,7 @@ Objetivo: crear para refutar.
 
 Objetivo: exponer solo lo que ya sea fiable.
 
-- API con autenticación, límites y registro seguro.
+- [x] API con autenticación, límites y registro seguro.
 - Bot de Telegram con comandos reales y fuente en cada respuesta.
 - Despliegue reproducible y copias de seguridad probadas.
 
