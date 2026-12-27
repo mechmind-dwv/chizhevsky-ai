@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Preguntas y debate
+    url: https://github.com/mechmind-dwv/chizhevsky-ai/discussions
+    about: Dudas de uso, investigación y co-creación.
+  - name: Seguridad
+    url: https://github.com/mechmind-dwv/chizhevsky-ai/blob/main/SECURITY.md
+    about: Cómo reportar vulnerabilidades sin publicar secretos.
+  - name: Accesibilidad
+    url: https://github.com/mechmind-dwv/chizhevsky-ai/blob/main/ACCESSIBILITY.md
+    about: Cómo reportar barreras de accesibilidad.

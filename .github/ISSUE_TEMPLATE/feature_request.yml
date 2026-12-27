@@ -1,0 +1,39 @@
+name: Propuesta o experimento
+description: Propón una mejora, una funcionalidad o una hipótesis contrastable
+title: "[Propuesta] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Creamos para aprender y refutar: una buena propuesta dice también qué
+        resultado la haría caer.
+  - type: textarea
+    id: problema
+    attributes:
+      label: Problema o pregunta
+      description: Qué falta, qué duele o qué quieres contrastar.
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Propuesta
+      description: La solución o el diseño del experimento, en concreto.
+    validations:
+      required: true
+  - type: textarea
+    id: datos
+    attributes:
+      label: Datos y fuentes
+      description: Fuente, periodo y etiqueta real, simulado o hipótesis.
+  - type: textarea
+    id: refutacion
+    attributes:
+      label: Criterio de refutación
+      description: Qué resultado demostraría que esta forma no funciona.
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Alternativas consideradas
+      description: Otras vías y por qué no se eligieron.
