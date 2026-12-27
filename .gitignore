@@ -52,3 +52,5 @@ build/
 config.json
 secrets.ini
 credentials/*
+# Registro local de datos (se regenera con scripts/registrar_fuentes.py)
+data/*.sqlite
