@@ -1,0 +1,51 @@
+name: Informe de error
+description: Reporta un fallo reproducible del código o de la documentación
+title: "[Error] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por reportar. No pegues tokens, claves API, `.env` ni datos personales.
+  - type: textarea
+    id: descripcion
+    attributes:
+      label: Qué ocurre
+      description: Describe el fallo y qué esperabas que ocurriera.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduccion
+    attributes:
+      label: Cómo reproducirlo
+      description: Comandos o pasos exactos, sin secretos.
+      placeholder: |
+        1. Ejecuté...
+        2. Obtuve...
+    validations:
+      required: true
+  - type: textarea
+    id: salida
+    attributes:
+      label: Salida o error relevante
+      description: Pega solo la parte útil y redacta cualquier credencial.
+      render: text
+  - type: input
+    id: entorno
+    attributes:
+      label: Entorno
+      description: Sistema operativo, versión de Python y rama o commit.
+      placeholder: "Android/Termux, Python 3.12, main"
+    validations:
+      required: true
+  - type: dropdown
+    id: datos
+    attributes:
+      label: Tipo de datos implicados
+      options:
+        - No aplica
+        - Reales
+        - Simulados
+        - Hipótesis o análisis
+    validations:
+      required: true
