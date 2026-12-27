@@ -17,9 +17,11 @@ contacta con el mantenedor por el canal indicado en el README.
 
 ## Servidores
 
-- Los servidores Flask actuales son de desarrollo y no tienen autenticación.
-- Deben escucharse solo en localhost hasta añadir autenticación, límites de
-  velocidad, registro seguro y un servidor de producción.
+- La API de `chizhevsky_ai/networks/api_server.py` exige token
+  (`CHIZHEVSKY_API_TOKEN`), falla cerrada sin él y limita peticiones por IP.
+  Escucha en localhost por defecto; fuera de localhost exige TLS delante.
+- Los demás servidores Flask son de desarrollo sin autenticación: solo
+  localhost hasta añadir autenticación y un servidor de producción.
 - Las métricas de salud cósmica son simuladas y no deben usarse para
   decisiones clínicas ni hospitalarias.
 
