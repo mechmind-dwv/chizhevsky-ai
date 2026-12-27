@@ -6,16 +6,28 @@ NASA DONKI solo se consulta si NASA_API_KEY está en el entorno.
 """
 import argparse
 import os
-import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 import requests
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from chizhevsky_ai.data_registry import (  # noqa: E402
-    Registry, manifest, parse_nasa_donki_flares, parse_noaa_kp, parse_silso_monthly,
+# Cargar el registro sin ejecutar chizhevsky_ai/__init__.py: el script solo
+# necesita requests, no todo el paquete ni sus dependencias.
+import importlib.util
+import sys
+
+_spec = importlib.util.spec_from_file_location(
+    "data_registry",
+    Path(__file__).resolve().parents[1] / "chizhevsky_ai" / "data_registry.py",
 )
+_registry = importlib.util.module_from_spec(_spec)
+sys.modules[_spec.name] = _registry
+_spec.loader.exec_module(_registry)
+Registry = _registry.Registry
+manifest = _registry.manifest
+parse_nasa_donki_flares = _registry.parse_nasa_donki_flares
+parse_noaa_kp = _registry.parse_noaa_kp
+parse_silso_monthly = _registry.parse_silso_monthly
 
 
 def main():
