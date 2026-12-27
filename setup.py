@@ -7,7 +7,7 @@ setup(
     install_requires=[
         "numpy>=2.0.0",
         "requests==2.34.2",
-        "cryptography==41.0.7",
+        "cryptography==50.0.0",
         "python-telegram-bot==22.8",
         "pyyaml>=6.0"
     ],
