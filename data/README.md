@@ -14,5 +14,5 @@ Reglas:
   carpetas vacías para que el dibujo coincida.
 
 Fuentes actuales: NOAA SWPC (Kp), SILSO (número de manchas mensual) y NASA
-DONKI (llamaradas, con `NASA_API_KEY`). Aeroionización, campo eléctrico y
+DONKI (llamaradas, vía CCMC sin clave desde su mudanza de 2026). Aeroionización, campo eléctrico y
 ritmos circadianos entrarán solo cuando exista sensor o fuente comprobable.

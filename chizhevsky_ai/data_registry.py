@@ -182,9 +182,8 @@ def manifest():
             {
                 "id": "NASA_DONKI",
                 "variable": "solar_flare_event",
-                "url": "https://api.nasa.gov/DONKI/FLR",
+                "url": "https://ccmc.gsfc.nasa.gov/DONKI-API/get/FLR",
                 "kind": "real",
-                "requires_key": "NASA_API_KEY",
             },
         ],
         "kinds": sorted(KINDS),
