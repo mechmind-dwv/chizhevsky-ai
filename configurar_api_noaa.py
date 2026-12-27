@@ -2,7 +2,7 @@ import os
 import requests
 
 # Configurar la clave API de NOAA
-NOAA_API_KEY = "EBScmUckSBriKewtpC9Oba1HIXNguUU7PqLOv3cv"
+NOAA_API_KEY = os.getenv("NOAA_API_KEY", "")
 
 def probar_endpoints_con_api():
     """Probar endpoints de NOAA con la clave API"""
