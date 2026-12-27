@@ -42,8 +42,8 @@ estado comprobado y el siguiente paso de cada pieza.
       real de una biblioteca auditada o retirar la promesa de cifrado.
 - [x] Crear `data/` con registro reproducible NOAA/SILSO/DONKI y procedencia
       por observación; la base local no se versiona.
-- [ ] Panel que distinga observación, previsión, simulación e hipótesis
-      leyendo del registro, no de valores sueltos.
+- [x] Panel que distinga observación, previsión, simulación e hipótesis
+      leyendo del registro, no de valores sueltos (`scripts/panel_registro.py`).
 - [ ] Decidir si FastAPI, P2P, wavelet, Granger y JWT entran en el roadmap
       como construcción nueva o salen de la descripción pública.
 

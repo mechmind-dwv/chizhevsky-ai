@@ -28,7 +28,8 @@ Objetivo: medir antes de interpretar.
       (`chizhevsky_ai/data_registry.py`, `scripts/registrar_fuentes.py`).
 - Aeroionización, campo eléctrico y ritmos circadianos solo cuando exista
   sensor o fuente comprobable.
-- Panel que distinga observación, previsión, simulación e hipótesis.
+- [x] Panel que distinga observación, previsión, simulación e hipótesis
+      (`scripts/panel_registro.py`, puerto 27781).
 
 ## Fase 3. Contraste preregistrado
 
