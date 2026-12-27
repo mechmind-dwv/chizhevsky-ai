@@ -6,7 +6,7 @@ NASA DONKI solo se consulta si NASA_API_KEY está en el entorno.
 """
 import argparse
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
@@ -44,7 +44,12 @@ def main():
         url = source["url"]
         params = {}
         if source["id"] == "NASA_DONKI":
-            params = {"api_key": os.environ["NASA_API_KEY"]}
+            # DONKI se mudó a CCMC en 2026: sin clave, con ventana de 30 días.
+            end = datetime.now(timezone.utc).date()
+            params = {
+                "startDate": (end - timedelta(days=30)).isoformat(),
+                "endDate": end.isoformat(),
+            }
         response = requests.get(url, params=params, timeout=30)
         response.raise_for_status()
         if source["id"] == "NOAA_SWPC":
