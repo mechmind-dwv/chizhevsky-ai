@@ -78,6 +78,13 @@ def enviar(texto: str, token: str, chat_id: str) -> bool:
     respuesta = requests.post(
         f"https://api.telegram.org/bot{token}/sendMessage",
         json={"chat_id": chat_id, "text": texto}, timeout=30)
+    if not respuesta.ok:
+        # Diagnóstico sin filtrar el token: código y descripción de Telegram.
+        try:
+            detalle = respuesta.json().get("description", respuesta.text[:200])
+        except ValueError:
+            detalle = respuesta.text[:200]
+        print(f"Telegram {respuesta.status_code}: {detalle}")
     return respuesta.ok
 
 
