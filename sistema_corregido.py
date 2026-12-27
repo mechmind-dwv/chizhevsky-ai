@@ -88,7 +88,8 @@ class SistemaChizhevskyCorregido:
                     'llamaradas_m': m_count,
                     'llamaradas_x': x_count,
                     'indice_kp': kp_index,
-                    'riesgo': self.calculate_risk(m_count, x_count, kp_index)
+                    'riesgo': self.calculate_risk(m_count, x_count, kp_index),
+                    'fuente': 'NASA_NOAA_REAL'
                 }
             else:
                 logger.warning("⚠️ Error API NASA, usando datos simulados")
@@ -120,11 +121,15 @@ class SistemaChizhevskyCorregido:
             'llamaradas_m': np.random.randint(0, 5),
             'llamaradas_x': np.random.randint(0, 2),
             'indice_kp': round(2 + (np.random.random() * 5), 1),
-            'riesgo': round(np.random.random() * 0.7, 2)
+            'riesgo': round(np.random.random() * 0.7, 2),
+            'fuente': 'SIMULADO'
         }
     
     def send_telegram_message(self, message):
         """Enviar mensaje por Telegram"""
+        if not self.TELEGRAM_TOKEN or not self.CHAT_ID:
+            logger.warning("⚠️ Telegram no configurado: mensaje no enviado")
+            return False
         try:
             url = f"https://api.telegram.org/bot{self.TELEGRAM_TOKEN}/sendMessage"
             payload = {
@@ -158,15 +163,18 @@ class SistemaChizhevskyCorregido:
         # Verificar si hay que alertar
         if data['riesgo'] > 0.6:
             alert_type = "ALTA"
-            message = f"⚠️ <b>ALERTA SOLAR</b>\n\n• Llamaradas M: {data['llamaradas_m']}\n• Llamaradas X: {data['llamaradas_x']}\n• Índice Kp: {data['indice_kp']}\n• Riesgo: {data['riesgo']:.0%}\n\n🌌 Basado en estudios Chizhevsky"
+            message = f"⚠️ <b>ALERTA SOLAR</b>\n\n• Llamaradas M: {data['llamaradas_m']}\n• Llamaradas X: {data['llamaradas_x']}\n• Índice Kp: {data['indice_kp']}\n• Riesgo: {data['riesgo']:.0%}\n• Fuente: {data.get('fuente', 'DESCONOCIDA')}\n\n🌌 Basado en estudios Chizhevsky"
             
             self.cursor.execute('''
                 INSERT INTO alertas (tipo, nivel, mensaje, riesgo)
                 VALUES (?, ?, ?, ?)
             ''', ('solar', alert_type, message, data['riesgo']))
             
-            # Enviar por Telegram
-            self.send_telegram_message(message)
+            # Solo alertar por Telegram con datos reales, nunca simulados
+            if data.get('fuente') == 'NASA_NOAA_REAL':
+                self.send_telegram_message(message)
+            else:
+                logger.warning("⚠️ Riesgo simulado: no se envía alerta por Telegram")
         
         self.conn.commit()
         return data
@@ -183,7 +191,7 @@ class SistemaChizhevskyCorregido:
             while True:
                 data = self.check_and_alert()
                 
-                logger.info(f"📊 Datos: {data['llamaradas_m']}M {data['llamaradas_x']}X, Kp={data['indice_kp']}, Riesgo={data['riesgo']:.0%}")
+                logger.info(f"📊 Datos: {data['llamaradas_m']}M {data['llamaradas_x']}X, Kp={data['indice_kp']}, Riesgo={data['riesgo']:.0%}, Fuente={data.get('fuente', 'DESCONOCIDA')}")
                 
                 time.sleep(300)  # Esperar 5 minutos
                 

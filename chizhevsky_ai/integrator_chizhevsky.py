@@ -5,8 +5,8 @@ Combina análisis histórico con monitoreo moderno
 """
 import logging
 from datetime import datetime
-from historical_analysis import ChizhevskyCorrelator, HistoricalDatabase
-from galactic_monitoring import GalacticMonitor, SolarPredictor
+from .historical_analysis import ChizhevskyCorrelator, HistoricalDatabase
+from .galactic_monitoring import GalacticMonitor, SolarPredictor
 
 logger = logging.getLogger("ChizhevskyIntegrator")
 

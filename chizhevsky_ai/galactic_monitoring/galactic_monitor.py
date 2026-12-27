@@ -34,7 +34,9 @@ class GalacticMonitor:
                 timeout=10
             )
             if response.status_code == 200:
-                return response.json()
+                data = response.json()
+                data['data_source'] = 'NOAA_REAL'
+                return data
         except:
             logger.warning("⚠️ No se pudo conectar a API NOAA, usando datos simulados")
         
@@ -42,7 +44,8 @@ class GalacticMonitor:
         return {
             'sunspots': np.random.randint(50, 150),
             'solar_flares': np.random.randint(0, 20),
-            'geomagnetic_activity': np.random.randint(0, 9)
+            'geomagnetic_activity': np.random.randint(0, 9),
+            'data_source': 'SIMULADO'
         }
     
     def calculate_historical_patterns(self):
@@ -73,6 +76,7 @@ class GalacticMonitor:
             'solar_flares': current_data.get('solar_flares', 0),
             'geomagnetic_activity': current_data.get('geomagnetic_activity', 0),
             'cycle': self.current_cycle,
+            'data_source': current_data.get('data_source', 'DESCONOCIDA'),
             'status': self._assess_solar_status(current_data)
         }
     
