@@ -31,10 +31,11 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python scripts/bot_telegram.py --resumen --db data/registro.sqlite name: Guardar registro y panel como artefacto
+        run: python scripts/bot_telegram.py --resumen --db data/registro.sqlite
+      - name: Guardar registro y panel como artefacto
         uses: actions/upload-artifact@v6
         with:
-      - name: registro-sol-campo-vida
+          name: registro-sol-campo-vida
           path: |
             data/registro.sqlite
             panel.html
