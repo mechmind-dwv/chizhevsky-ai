@@ -8,23 +8,30 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: registro-sol-campo-vida
+  cancel-in-progress: false
+
 jobs:
   registrar:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Instalar dependencias mínimas
-        run: pip install requests
+        run: pip install requests flask
       - name: Registrar fuentes reales con procedencia
-        env:
-          NASA_API_KEY: ${{ secrets.NASA_API_KEY }}
         run: python scripts/registrar_fuentes.py --db data/registro.sqlite
-      - name: Guardar registro como artefacto
+      - name: Generar panel estático
+        run: python scripts/panel_registro.py --db data/registro.sqlite --export-html panel.html
+      - name: Guardar registro y panel como artefacto
         uses: actions/upload-artifact@v6
         with:
           name: registro-sol-campo-vida
-          path: data/registro.sqlite
+          path: |
+            data/registro.sqlite
+            panel.html
           retention-days: 30
