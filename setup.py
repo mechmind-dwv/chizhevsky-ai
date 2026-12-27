@@ -8,7 +8,7 @@ setup(
         "numpy>=2.0.0",
         "requests==2.34.2",
         "cryptography==41.0.7",
-        "python-telegram-bot==20.7",
+        "python-telegram-bot==22.8",
         "pyyaml>=6.0"
     ],
     entry_points={
