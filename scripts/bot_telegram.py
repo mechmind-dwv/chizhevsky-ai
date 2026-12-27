@@ -54,7 +54,7 @@ def mensaje_sol(db_path: Path = DEFAULT_DB) -> str:
         partes.append(f"Manchas mensuales SILSO: {silso['value']} "
                       f"({silso['timestamp']}). Fuente: SILSO, real.")
     if donki:
-        partes.append(f"Última llamarada DONKI: clase {donki['value']} "
+        partes.append(f"Última llamarada DONKI: clase {donki['unit']} "
                       f"({donki['timestamp']}). Fuente: NASA DONKI/CCMC, real.")
     return "\n".join(partes) or "Sol: sin observaciones registradas todavía."
 

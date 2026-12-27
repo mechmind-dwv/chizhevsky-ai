@@ -146,8 +146,8 @@ def parse_silso_monthly(text, retrieved_at=""):
 
 
 def parse_nasa_donki_flares(payload, retrieved_at=""):
-    """NASA DONKI FLR: una observación por llamarada, clase como texto no numérico
-    se registra aparte; aquí se cuenta intensidad por clase M/X en valor 1."""
+    """NASA DONKI FLR: una observación por llamarada; la clase (C1.6, M2.3…)
+    viaja en la unidad para no perder la letra."""
     observations = []
     for flare in payload or []:
         peak = flare.get("peakTime") or flare.get("beginTime")
@@ -157,7 +157,8 @@ def parse_nasa_donki_flares(payload, retrieved_at=""):
         if not stamp.endswith(("Z", "+00:00")):
             stamp += "Z"
         observations.append(
-            Observation("NASA_DONKI", "solar_flare_event", stamp, 1.0, "evento",
+            Observation("NASA_DONKI", "solar_flare_event", stamp, 1.0,
+                            str(flare.get("classType") or "evento"),
                         retrieved_at=retrieved_at)
         )
     return observations
