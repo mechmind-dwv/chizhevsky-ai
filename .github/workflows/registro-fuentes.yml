@@ -1,0 +1,30 @@
+name: Registro de fuentes Sol-Campo-Vida
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  registrar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Instalar dependencias mínimas
+        run: pip install requests
+      - name: Registrar fuentes reales con procedencia
+        env:
+          NASA_API_KEY: ${{ secrets.NASA_API_KEY }}
+        run: python scripts/registrar_fuentes.py --db data/registro.sqlite
+      - name: Guardar registro como artefacto
+        uses: actions/upload-artifact@v6
+        with:
+          name: registro-sol-campo-vida
+          path: data/registro.sqlite
+          retention-days: 30
