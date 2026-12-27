@@ -1,2 +1,0 @@
-[console_scripts]
-chizhevsky-ai = chizhevsky_ai.__main__:main

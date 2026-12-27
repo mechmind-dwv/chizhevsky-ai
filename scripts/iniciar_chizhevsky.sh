@@ -17,7 +17,7 @@ fi
 
 # Iniciar panel de control
 echo "🌐 Iniciando panel de control web..."
-python panel_control.py &
+python config/panel_control.py &
 
 echo "🎉 Sistema completamente operativo!"
 echo "📊 Panel web: http://localhost:5000"

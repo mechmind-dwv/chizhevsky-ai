@@ -18,8 +18,9 @@ estado comprobado y el siguiente paso de cada pieza.
 
 - [ ] Pegar `.github/workflows/ci.yml` a mano si la app de GitHub no permite
       empujar workflows, y comprobar la primera corrida en verde.
-- [ ] Elegir una sola entrada viva y marcar las variantes `sistema_*`
-      duplicadas como archivo histórico o retirar las corruptas.
+- [x] Limpiar la raíz: entradas vivas en raíz, utilidades en `scripts/`,
+      pruebas manuales en `tests/manual/` y variantes/parches duplicados
+      retirados del árbol (la historia de Git los conserva).
 - [ ] Sustituir las correlaciones históricas precargadas por un dataset con
       fuente, fecha y método, o mantenerlas solo como ejemplo ilustrativo.
 - [ ] Separar en el código observación, simulación e hipótesis con tipos o
@@ -28,8 +29,8 @@ estado comprobado y el siguiente paso de cada pieza.
       datos: ventana, lag, controles y criterio de refutación.
 - [ ] Revisar dependencias antiguas y fijar versiones compatibles con la
       versión de Python soportada.
-- [ ] Retirar del árbol logs y `*.egg-info` versionados, conservando solo lo
-      que tenga intención.
+- [x] Retirar del árbol logs y `*.egg-info` versionados y reforzar
+      `.gitignore` para logs rotados.
 - [ ] Añadir autenticación y límites antes de exponer cualquier servidor
       fuera de localhost.
 - [ ] Decidir si FastAPI, P2P, wavelet, Granger y JWT entran en el roadmap

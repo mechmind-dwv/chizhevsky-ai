@@ -20,4 +20,4 @@ AVAILABLE_PORT=$(find_available_port 7357)
 echo "🚀 Usando puerto disponible: $AVAILABLE_PORT"
 
 # Ejecutar con puerto disponible
-FLASK_PORT=$AVAILABLE_PORT python sistema_chizhevsky_final.py
+FLASK_PORT=$AVAILABLE_PORT python sistema_minimo_funcional.py

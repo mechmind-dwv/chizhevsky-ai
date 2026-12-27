@@ -111,8 +111,7 @@ sequenceDiagram
 
 ## Deuda conocida
 
-- Muchas variantes `sistema_*` duplicadas en raíz y copias de seguridad.
 - Correlaciones históricas precargadas sin fuente ni método reproducible.
 - Predictor con confianzas fijas y ciclos lejanos aleatorios.
 - Servidores Flask de desarrollo, sin autenticación: solo localhost.
-- Logs y `egg-info` versionados pese a las reglas de `.gitignore`.
+- Pruebas manuales en `tests/manual/`: no son tests automáticos de CI.

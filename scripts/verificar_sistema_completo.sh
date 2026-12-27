@@ -33,13 +33,12 @@ for name, url in endpoints.items():
 echo ""
 echo "3. 📊 Prueba de obtención de datos:"
 python3 -c "
-from noaa_fix import NOAADataFetcher
-fetcher = NOAADataFetcher()
-datos = fetcher.obtener_datos_solares()
-print(f'   Fuente: {datos[\"fuente\"]}')
-print(f'   Kp index: {datos[\"indice_kp\"]}')
-print(f'   Riesgo solar: {datos[\"riesgo_solar\"]}%')
-print(f'   Alertas activas: {datos[\"alertas_activas\"]}')
+import sys; sys.path.insert(0, 'scripts')
+from adaptador_noaa import obtener_datos_reales
+datos = obtener_datos_reales() or {}
+print(f'   Fuente: {datos.get(\"fuente\", \"SIN_DATOS\")}')
+print(f'   Kp index: {datos.get(\"indice_kp\", \"N/A\")}')
+print(f'   Riesgo solar: {datos.get(\"riesgo_solar\", \"N/A\")}%')
 "
 
 # 4. Verificar base de datos

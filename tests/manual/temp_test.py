@@ -4,13 +4,15 @@ Script de prueba para verificar la obtención de datos
 """
 import sys
 import os
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'scripts'))
 
-from noaa_fix import NOAADataFetcher
+from adaptador_noaa import obtener_datos_reales
 
 def test_datos():
-    fetcher = NOAADataFetcher()
-    datos = fetcher.obtener_datos_solares()
+    datos = obtener_datos_reales()
+    if not datos:
+        print('Sin datos reales de NOAA (red o fuente no disponible)')
+        return
     print("Datos obtenidos:")
     for key, value in datos.items():
         print(f"  {key}: {value}")

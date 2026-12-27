@@ -11,10 +11,13 @@ venv/
 
 # Logs
 *.log
+*.log.*
 logs/
 
 # Archivos de backup
 *.backup
+*.backup.py
+*.backup2.py
 *_backup_*
 backup/
 
