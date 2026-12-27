@@ -110,10 +110,31 @@ section{{border-left:.4rem solid #888;padding:.5rem 1rem;margin:1rem 0}}
     return app
 
 
+def export_html(db_path: Path | str, out_path: Path | str) -> Path:
+    """Panel estático para artefacto de Actions o GitHub Pages."""
+    client = create_app(db_path).test_client()
+    html = client.get("/").get_data(as_text=True)
+    out = Path(out_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(html, encoding="utf-8")
+    return out
+
+
 def main() -> None:
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Panel del registro")
+    parser.add_argument("--db", default=os.environ.get(
+        "CHIZHEVSKY_REGISTRO_DB", str(DEFAULT_DB)))
+    parser.add_argument("--export-html", metavar="RUTA",
+                        help="escribir panel estático y salir")
+    args = parser.parse_args()
+    if args.export_html:
+        print(export_html(args.db, args.export_html))
+        return
     host = os.environ.get("CHIZHEVSKY_PANEL_HOST", "127.0.0.1")
     port = int(os.environ.get("CHIZHEVSKY_PANEL_PORT", "27781"))
-    create_app(os.environ.get("CHIZHEVSKY_REGISTRO_DB", DEFAULT_DB)).run(
+    create_app(args.db).run(
         host=host, port=port)
 
 
