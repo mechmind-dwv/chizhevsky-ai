@@ -29,7 +29,7 @@
 
 4. **Iniciar el sistema**
    ```bash
-   python sistema_chizhevsky_completo_corregido.py
+   python sistema_corregido.py
    ```
 
 5. **Verificar instalación**

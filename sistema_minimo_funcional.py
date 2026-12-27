@@ -3,7 +3,7 @@
 ✅ SISTEMA MÍNIMO FUNCIONAL - Solo endpoints básicos
 """
 from flask import Flask, jsonify
-import threading
+import os
 
 app = Flask(__name__)
 
@@ -16,8 +16,9 @@ def status():
     return jsonify({"status": "ok", "timestamp": "2025-09-21T03:00:00Z"})
 
 def run_flask():
-    app.run(host='0.0.0.0', port=27777, debug=False)
+    port = int(os.environ.get('FLASK_PORT', '27777'))
+    app.run(host='0.0.0.0', port=port, debug=False)
 
 if __name__ == '__main__':
-    print("🚀 Sistema mínimo iniciado en http://localhost:27777")
+    print(f"🚀 Sistema mínimo iniciado en http://localhost:{os.environ.get('FLASK_PORT', '27777')}")
     run_flask()

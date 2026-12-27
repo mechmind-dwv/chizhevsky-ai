@@ -21,11 +21,13 @@ except Exception as e:
 echo ""
 echo "📊 Probando obtención de datos..."
 python -c "
-from parche_noaa_fix import obtener_datos_noaa
-datos = obtener_datos_noaa()
+import sys; sys.path.insert(0, 'scripts')
+from adaptador_noaa import obtener_datos_reales
+datos = obtener_datos_reales() or {}
 print(f'✅ Datos obtenidos: {len(datos)} campos')
 print(f'   Último Kp: {datos.get(\"indice_kp\", \"N/A\")}')
 print(f'   Riesgo solar: {datos.get(\"riesgo_solar\", \"N/A\")}%')
+print(f'   Fuente: {datos.get(\"fuente\", \"SIN_DATOS\")}')
 "
 
 echo ""

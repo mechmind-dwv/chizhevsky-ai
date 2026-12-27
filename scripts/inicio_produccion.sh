@@ -35,4 +35,4 @@ pip install -r requirements.txt
 
 # Iniciar el sistema
 echo "🌌 Iniciando Sistema Chizhevsky AI..."
-python sistema_chizhevsky_completo_corregido.py
+python sistema_corregido.py

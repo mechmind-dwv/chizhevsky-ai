@@ -25,7 +25,7 @@ read -p "¿Iniciar monitor en tiempo real? (s/n): " -n 1 -r
 echo
 if [[ $REPLY =~ ^[Ss]$ ]]; then
     echo "🔬 Iniciando monitor de salud..."
-    python health_monitor.py
+    python scripts/health_monitor.py
 fi
 
 echo ""
