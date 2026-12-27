@@ -54,3 +54,5 @@ Objetivo: exponer solo lo que ya sea fiable.
 FastAPI, red P2P, análisis wavelet, causalidad de Granger, JWT y
 digitalización de obras completas no están implementados. Entran solo con
 diseño, pruebas y responsable de mantenimiento.
+
+- [x] Fase 3: preregistro del mecanismo cercano 01 escrito antes de mirar (`experiments/mecanismo-cercano-01/PREREGISTRO.md`, 2026-12-28); ejecutar solo con palabra de Benjamín.

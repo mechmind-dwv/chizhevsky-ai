@@ -52,3 +52,5 @@ estado comprobado y el siguiente paso de cada pieza.
 Crear para refutar: ningún número se presenta como descubrimiento si nació
 simulado, precargado o elegido al azar. Dato real, simulación e hipótesis
 viajan siempre etiquetados.
+
+- [x] Fase 3: preregistro del mecanismo cercano 01 escrito antes de mirar (`experiments/mecanismo-cercano-01/PREREGISTRO.md`, 2026-12-28); ejecutar solo con palabra de Benjamín.
