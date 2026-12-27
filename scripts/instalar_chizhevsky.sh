@@ -26,10 +26,10 @@ print('✓ Numpy:', numpy.__version__)
 echo "⚙️ Configurando entorno..."
 if [ ! -f .env ]; then
     cat > .env << 'ENV'
-TELEGRAM_BOT_TOKEN=8374151628:AAFLsjzpc4N30HoJRMxs3d4LvYQPhziotvU
-TELEGRAM_CHAT_ID=8350588401
+TELEGRAM_BOT_TOKEN=tu_token_telegram_aqui
+TELEGRAM_CHAT_ID=tu_chat_id_aqui
 NASA_API_KEY=DEMO_KEY
-DATA_GOV_API_KEY=EBScmUckSBriKewtpC9Oba1HIXNguUU7PqLOv3cv
+DATA_GOV_API_KEY=tu_clave_data_gov_aqui
 ENV
     echo "✅ Archivo .env creado"
 else
