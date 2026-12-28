@@ -46,7 +46,8 @@ Objetivo: exponer solo lo que ya sea fiable.
 
 - [x] API con autenticación, límites y registro seguro.
 - [x] Bot de Telegram con comandos reales y fuente en cada respuesta
-      (`scripts/bot_telegram.py --resumen` en Actions).
+      (`--resumen` en Actions; escucha interactiva /pulso /kp /sol
+      /registro /ayuda solo para el chat autorizado, proceso vivo).
 - Despliegue reproducible y copias de seguridad probadas.
 
 ## Fuera de alcance hasta decidirlo
