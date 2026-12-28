@@ -9,6 +9,8 @@ proyecto; aquí vive el estado real del instrumento.
 - [Seguridad](../SECURITY.md): secretos, servidores y reporte responsable.
 - [Instalación](INSTALACION.md): guía existente, pendiente de alinear con las
   entradas reales.
+- [Referencias](REFERENCIAS.md): cadena de lectura del proyecto, con fuente y
+  qué aporta cada pieza.
 
 ## Estado real en una frase
 
