@@ -62,6 +62,19 @@ Dos pasajes rescatados para este proyecto:
 
 Fuente: https://cyberleninka.ru/article/n/master-and-woland-in-120th-birthday-anniversary-of-aleksandr-leonidovich-chizhevsky
 
+## Félix Zigel — *La culpa es del Sol* (Moscú, 1972)
+
+Divulgación para escolares de la heliobiología de Chizhevsky, escrita con
+acceso a sus archivos gracias a su viuda, Nina Vadimovna. Zigel cuenta que
+de chaval, en la biblioteca del Planetario de Moscú, devoró *Catástrofes
+epidémicas y actividad periódica del Sol*, que sus amigos se rieron de las
+manchas solares y la gripe, y que treinta años después, en 1965, reapareció
+el nombre de Chizhevsky en el consejo editorial de *La Tierra en el
+Universo*. Quiso conocerlo y llegó tarde: había muerto a finales de 1964.
+
+Lo que aporta es la transmisión: cómo una idea sobrevive al silencio cuando
+una generación siguiente la recoge. Es la cita de Lazarev hecha biografía.
+
 ## Cómo se usa esta cadena aquí
 
 - Hipócrates da la pregunta ambiental.
@@ -70,6 +83,7 @@ Fuente: https://cyberleninka.ru/article/n/master-and-woland-in-120th-birthday-an
 - Chizhevsky da el mecanismo cercano y la escala.
 - Hope-Simpson da el confusor estacional que hay que controlar.
 - Churilov da la historia y el aviso: el juicio no lo hace Woland.
+- Zigel da la transmisión entre generaciones.
 
 Lo que decide no es la cadena: es el registro Sol–Campo–Vida y el contraste
 preregistrado, con resultados negativos publicados igual que los positivos.
