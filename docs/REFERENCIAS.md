@@ -10,6 +10,22 @@ El primer tratado de medicina ambiental: la salud de un pueblo depende de los
 vientos que respira, las aguas que bebe y la orientación de su ciudad
 respecto al Sol y las estaciones. Es la raíz de la pregunta, no la respuesta.
 
+## Facultad de Medicina de París — *Compendium de epidemia* (1348)
+
+En plena peste negra, los maestros de París escribieron el compendio oficial
+de las causas de la epidemia, y su arquitectura es de dos pisos: causa
+primera y distante en la configuración de los cielos —la conjunción mayor de
+Saturno, Júpiter y Marte en Acuario el 20 de marzo de 1345, citando a
+Aristóteles y a Alberto Magno— y causa cercana en el aire corrompido que se
+respira. Distante y cercano: la misma forma que este instrumento separa en
+Sol y mecanismo próximo.
+
+Lo que aporta es la forma de la pregunta y el aviso. La forma: una causa
+celeste no actúa sin intermediario terrestre medible. El aviso: París no
+tenía microscopio y la peste era *Yersinia pestis* en pulgas y ratas; un
+mecanismo cercano sin medir puede sonar completo y estar vacío. Por eso
+aquí se registra con procedencia y se preregistra antes de mirar.
+
 ## Alexander Leonidovich Chizhevsky — *Epidemias y perturbaciones electromagnéticas del medio externo* (París, Hipócrates, 1938)
 
 La monografía que funda la heliobiología aplicada a epidemias: actividad
@@ -49,6 +65,8 @@ Fuente: https://cyberleninka.ru/article/n/master-and-woland-in-120th-birthday-an
 ## Cómo se usa esta cadena aquí
 
 - Hipócrates da la pregunta ambiental.
+- París 1348 da la arquitectura distante/cercano y el aviso del mecanismo
+  sin medir.
 - Chizhevsky da el mecanismo cercano y la escala.
 - Hope-Simpson da el confusor estacional que hay que controlar.
 - Churilov da la historia y el aviso: el juicio no lo hace Woland.
