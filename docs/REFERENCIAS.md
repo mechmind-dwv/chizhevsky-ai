@@ -10,6 +10,22 @@ El primer tratado de medicina ambiental: la salud de un pueblo depende de los
 vientos que respira, las aguas que bebe y la orientación de su ciudad
 respecto al Sol y las estaciones. Es la raíz de la pregunta, no la respuesta.
 
+## Facultad de Medicina de París — *Compendium de epidemia* (1348)
+
+En plena peste negra, los maestros de París escribieron el compendio oficial
+de las causas de la epidemia, y su arquitectura es de dos pisos: causa
+primera y distante en la configuración de los cielos —la conjunción mayor de
+Saturno, Júpiter y Marte en Acuario el 20 de marzo de 1345, citando a
+Aristóteles y a Alberto Magno— y causa cercana en el aire corrompido que se
+respira. Distante y cercano: la misma forma que este instrumento separa en
+Sol y mecanismo próximo.
+
+Lo que aporta es la forma de la pregunta y el aviso. La forma: una causa
+celeste no actúa sin intermediario terrestre medible. El aviso: París no
+tenía microscopio y la peste era *Yersinia pestis* en pulgas y ratas; un
+mecanismo cercano sin medir puede sonar completo y estar vacío. Por eso
+aquí se registra con procedencia y se preregistra antes de mirar.
+
 ## Alexander Leonidovich Chizhevsky — *Epidemias y perturbaciones electromagnéticas del medio externo* (París, Hipócrates, 1938)
 
 La monografía que funda la heliobiología aplicada a epidemias: actividad
@@ -46,12 +62,30 @@ Dos pasajes rescatados para este proyecto:
 
 Fuente: https://cyberleninka.ru/article/n/master-and-woland-in-120th-birthday-anniversary-of-aleksandr-leonidovich-chizhevsky
 
+## Félix Zigel — *La culpa es del Sol* (Moscú, 1972)
+
+Divulgación para escolares de la heliobiología de Chizhevsky, escrita con
+acceso a sus archivos gracias a su viuda, Nina Vadimovna. Zigel cuenta que
+de chaval, en la biblioteca del Planetario de Moscú, devoró *Catástrofes
+epidémicas y actividad periódica del Sol*, que sus amigos se rieron de las
+manchas solares y la gripe, y que treinta años después, en 1965, reapareció
+el nombre de Chizhevsky en el consejo editorial de *La Tierra en el
+Universo*. Quiso conocerlo y llegó tarde: había muerto a finales de 1964.
+
+Lo que aporta es la transmisión: cómo una idea sobrevive al silencio cuando
+una generación siguiente la recoge. Es la cita de Lazarev hecha biografía.
+
+Texto completo (en ruso): https://coollib.in/b/131327-feliks-yurevich-zigel-vinovato-solntse/read
+
 ## Cómo se usa esta cadena aquí
 
 - Hipócrates da la pregunta ambiental.
+- París 1348 da la arquitectura distante/cercano y el aviso del mecanismo
+  sin medir.
 - Chizhevsky da el mecanismo cercano y la escala.
 - Hope-Simpson da el confusor estacional que hay que controlar.
 - Churilov da la historia y el aviso: el juicio no lo hace Woland.
+- Zigel da la transmisión entre generaciones.
 
 Lo que decide no es la cadena: es el registro Sol–Campo–Vida y el contraste
 preregistrado, con resultados negativos publicados igual que los positivos.
