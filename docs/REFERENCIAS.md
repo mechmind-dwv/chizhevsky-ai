@@ -75,6 +75,8 @@ Universo*. Quiso conocerlo y llegó tarde: había muerto a finales de 1964.
 Lo que aporta es la transmisión: cómo una idea sobrevive al silencio cuando
 una generación siguiente la recoge. Es la cita de Lazarev hecha biografía.
 
+Texto completo (en ruso): https://coollib.in/b/131327-feliks-yurevich-zigel-vinovato-solntse/read
+
 ## Cómo se usa esta cadena aquí
 
 - Hipócrates da la pregunta ambiental.
