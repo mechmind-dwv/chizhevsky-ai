@@ -56,3 +56,4 @@ digitalización de obras completas no están implementados. Entran solo con
 diseño, pruebas y responsable de mantenimiento.
 
 - [x] Fase 3: preregistro del mecanismo cercano 01 escrito antes de mirar (`experiments/mecanismo-cercano-01/PREREGISTRO.md`, 2026-12-28); ejecutar solo con palabra de Benjamín.
+- [x] Fase 3: mecanismo cercano 01 ejecutado 2026-12-28 — la forma CAE (lag 1: coef +0,018, p Bonferroni 1,0; permutación p=0,667). Ver `experiments/mecanismo-cercano-01/RESULTADOS.md`. Fuera de muestra 2026-27 pendiente, sin rescatar la forma.
