@@ -43,6 +43,28 @@ class BotTests(unittest.TestCase):
     def test_resumen(self):
         self.assertIn("Pulso Sol", bot.mensaje_resumen(self.db))
 
+    def test_comandos(self):
+        self.assertIn("NOAA SWPC", bot.responder_comando("/kp", self.db))
+        self.assertIn("Pulso Sol",
+                      bot.responder_comando("/pulso@ChizhevskyAI_Bot", self.db))
+        self.assertIn("/kp", bot.responder_comando("/ayuda", self.db))
+        self.assertIsNone(bot.responder_comando("hola", self.db))
+        self.assertIsNone(bot.responder_comando("/inventado", self.db))
+
+    def test_solo_chat_autorizado(self):
+        enviados = []
+        updates = [
+            {"update_id": 10, "message": {"chat": {"id": 111}, "text": "/kp"}},
+            {"update_id": 11, "message": {"chat": {"id": 999}, "text": "/kp"}},
+            {"update_id": 12, "message": {"chat": {"id": 111}, "text": "hola"}},
+        ]
+        offset = bot.procesar_updates(
+            updates, "token", "111", self.db,
+            enviar_fn=lambda texto, token, chat: enviados.append((texto, chat)))
+        self.assertEqual(offset, 13)
+        self.assertEqual(len(enviados), 1)
+        self.assertIn("NOAA SWPC", enviados[0][0])
+
 
 if __name__ == "__main__":
     unittest.main()

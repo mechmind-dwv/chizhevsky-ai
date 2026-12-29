@@ -2,7 +2,13 @@
 
 Modos:
     python scripts/bot_telegram.py --resumen   # envía el pulso al chat (Actions)
-    python scripts/bot_telegram.py             # escucha comandos /kp /sol /registro
+    python scripts/bot_telegram.py             # escucha comandos (proceso vivo)
+    python scripts/bot_telegram.py --una-vez   # una ronda de escucha y sale
+
+Comandos: /pulso /kp /sol /registro /ayuda. Solo responde al chat
+autorizado en TELEGRAM_CHAT_ID; cualquier otro chat se ignora en silencio.
+La escucha necesita un proceso siempre vivo (Termux, un servidor o
+Codespaces): GitHub Actions solo sirve para el resumen diario.
 
 Token y chat solo por entorno: TELEGRAM_BOT_TOKEN y TELEGRAM_CHAT_ID.
 Sin token no se envía nada. Datos simulados nunca se presentan como reales.
@@ -69,7 +75,67 @@ def mensaje_resumen(db_path: Path = DEFAULT_DB) -> str:
         [mensaje_kp(db_path), mensaje_sol(db_path), mensaje_registro(db_path)])
 
 
-COMANDOS = {"/kp": mensaje_kp, "/sol": mensaje_sol, "/registro": mensaje_registro}
+COMANDOS = {"/kp": mensaje_kp, "/sol": mensaje_sol, "/registro": mensaje_registro,
+            "/pulso": mensaje_resumen}
+
+AYUDA = ("☀️ Bot Sol–Campo–Vida. Comandos:\n"
+         "/pulso — resumen con fuente en cada dato\n"
+         "/kp — Kp planetario NOAA SWPC\n"
+         "/sol — manchas SILSO y última llamarada DONKI\n"
+         "/registro — observaciones con procedencia\n"
+         "/ayuda — esta lista")
+
+
+def responder_comando(texto: str, db_path: Path = DEFAULT_DB) -> str | None:
+    """Texto de respuesta para un comando, o None si no es comando conocido."""
+    if not texto or not texto.startswith("/"):
+        return None
+    comando = texto.split()[0].split("@")[0].lower()
+    if comando in ("/start", "/ayuda", "/help"):
+        return AYUDA
+    funcion = COMANDOS.get(comando)
+    return funcion(db_path) if funcion else None
+
+
+def procesar_updates(updates, token, chat_id, db_path=DEFAULT_DB,
+                     enviar_fn=None):
+    """Responde comandos del chat autorizado; devuelve el siguiente offset."""
+    enviar_fn = enviar_fn or enviar
+    offset = None
+    for update in updates:
+        offset = update["update_id"] + 1
+        mensaje = update.get("message") or {}
+        if str((mensaje.get("chat") or {}).get("id")) != str(chat_id):
+            continue  # chat no autorizado: silencio
+        respuesta = responder_comando(mensaje.get("text", ""), db_path)
+        if respuesta:
+            enviar_fn(respuesta, token, chat_id)
+    return offset
+
+
+def escuchar(token, chat_id, db_path=DEFAULT_DB, una_vez=False):
+    """Long polling de getUpdates hasta Ctrl+C (o una ronda con una_vez)."""
+    import requests
+
+    offset = None
+    while True:
+        params = {"timeout": 30}
+        if offset is not None:
+            params["offset"] = offset
+        respuesta = requests.get(
+            f"https://api.telegram.org/bot{token}/getUpdates",
+            params=params, timeout=40)
+        if not respuesta.ok:
+            print(f"Telegram {respuesta.status_code} al escuchar; reintento.")
+            if una_vez:
+                return 1
+            continue
+        nuevo = procesar_updates(
+            respuesta.json().get("result", []), token, chat_id, db_path)
+        if nuevo is not None:
+            offset = nuevo
+        if una_vez:
+            return 0
 
 
 def enviar(texto: str, token: str, chat_id: str) -> bool:
@@ -92,6 +158,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Bot ChizhevskyAI")
     parser.add_argument("--resumen", action="store_true",
                         help="enviar el pulso al chat y salir (para Actions)")
+    parser.add_argument("--una-vez", action="store_true",
+                        help="una ronda de escucha y salir")
     parser.add_argument("--db", default=str(DEFAULT_DB))
     args = parser.parse_args()
     token = os.environ.get("TELEGRAM_BOT_TOKEN")
@@ -103,8 +171,12 @@ def main() -> int:
         ok = enviar(mensaje_resumen(Path(args.db)), token, chat_id)
         print("Resumen enviado." if ok else "Telegram rechazó el envío.")
         return 0 if ok else 1
-    print("Modo escucha: usa --resumen en Actions; comandos:", ", ".join(COMANDOS))
-    return 0
+    print("Escuchando comandos:", ", ".join(sorted(COMANDOS)), "/ayuda")
+    try:
+        return escuchar(token, chat_id, Path(args.db), una_vez=args.una_vez)
+    except KeyboardInterrupt:
+        print("Escucha detenida.")
+        return 0
 
 
 if __name__ == "__main__":
