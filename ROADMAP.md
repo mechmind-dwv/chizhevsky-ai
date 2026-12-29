@@ -58,3 +58,14 @@ diseño, pruebas y responsable de mantenimiento.
 
 - [x] Fase 3: preregistro del mecanismo cercano 01 escrito antes de mirar (`experiments/mecanismo-cercano-01/PREREGISTRO.md`, 2026-12-28); ejecutar solo con palabra de Benjamín.
 - [x] Fase 3: mecanismo cercano 01 ejecutado 2026-12-28 — la forma CAE (lag 1: coef +0,018, p Bonferroni 1,0; permutación p=0,667). Ver `experiments/mecanismo-cercano-01/RESULTADOS.md`. Fuera de muestra 2026-27 pendiente, sin rescatar la forma.
+- [x] Fase 3: gripe 02 preregistrada 2026-12-29 sobre datos frescos (temporada 2026-27 en adelante); la pista secundaria del 01 como forma propia. Ver `experiments/gripe-02/PREREGISTRO.md`. Ejecutar al cierre de la temporada o antes solo con palabra de Benjamín y limitación declarada.
+- [x] Fase 4: cifrado real Fernet con clave solo por entorno (2026-12-29) y tests por capa core/networks/analysis.
+- [x] Fase 4: web pública en GitHub Pages (2026-12-29), verificada en vivo: https://mechmind-dwv.github.io/chizhevsky-ai/
+- [x] Fase 1: README profesional y veraz (2026-12-29), sin promesas no construidas.
+
+## Siguiente afinación (a elegir por Benjamín)
+
+- Escucha interactiva del bot en proceso siempre encendido (Termux descartado).
+- Sensor o fuente comprobable de aeroionización / campo eléctrico.
+- Decidir FastAPI, P2P, wavelet, Granger, JWT: entran con diseño y tests, o salen del mapa.
+- Revocar/rotar credenciales expuestas en el historial y decidir si purgarlo.
