@@ -11,6 +11,8 @@ proyecto; aquí vive el estado real del instrumento.
   entradas reales.
 - [Referencias](REFERENCIAS.md): cadena de lectura del proyecto, con fuente y
   qué aporta cada pieza.
+- [Biografía](BIOGRAFIA.md): vida de Alexander Leonidovich Chizhevsky con
+  los hechos comprobados y los errores populares corregidos.
 
 ## Estado real en una frase
 
