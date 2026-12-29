@@ -38,8 +38,11 @@ estado comprobado y el siguiente paso de cada pieza.
       a carpetas de raíz. Huecos verdaderos: datos versionados con fuente,
       API con autenticación, P2P, cifrado real, análisis estadístico
       reproducible y suites de tests por capa.
-- [ ] Sustituir `cosmic_crypto.py` (base64 con clave predecible) por cifrado
-      real de una biblioteca auditada o retirar la promesa de cifrado.
+- [x] Sustituir `cosmic_crypto.py` (base64 con clave predecible) por cifrado
+      real Fernet (`cryptography`), clave solo por entorno
+      `CHIZHEVSKY_CRYPTO_KEY`, fallo en cerrado sin clave y lectura del
+      formato antiguo 🌌…🔭 como codificación, no cifrado.
+      Tests por capa en `tests/core/` (7 tests).
 - [x] Crear `data/` con registro reproducible NOAA/SILSO/DONKI y procedencia
       por observación; la base local no se versiona.
 - [x] Panel que distinga observación, previsión, simulación e hipótesis
