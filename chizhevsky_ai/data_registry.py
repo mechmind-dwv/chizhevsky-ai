@@ -194,3 +194,55 @@ def manifest():
 
 if __name__ == "__main__":
     print(json.dumps(manifest(), indent=2, ensure_ascii=False))
+
+
+def parse_glocaem_pg(text, station="evora", retrieved_at=""):
+    """GloCAEM (CEDA) BADC-CSV: gradiente de potencial atmosférico.
+
+    Se busca la columna de PG por nombre (potential_gradient / pg) y la
+    marca temporal (date/time o timestamp). Valores de relleno
+    (<= -999) se descartan. La descarga desde CEDA exige cuenta
+    registrada; este parser trabaja sobre el fichero ya descargado,
+    nunca inventa el dato.
+    """
+    lines = [ln for ln in text.splitlines() if ln.strip()]
+    header_idx = None
+    for i, line in enumerate(lines):
+        low = line.lower()
+        if "potential" in low or ",pg" in low or low.startswith("pg,"):
+            header_idx = i
+            break
+    if header_idx is None:
+        return []
+    columns = [c.strip().lower() for c in lines[header_idx].split(",")]
+    pg_col = next((i for i, c in enumerate(columns)
+                   if "potential" in c or c == "pg"), None)
+    if pg_col is None:
+        return []
+    time_cols = [i for i, c in enumerate(columns)
+                 if c in ("date", "time", "timestamp", "datetime")]
+    observations = []
+    for row in csv.reader(lines[header_idx + 1:]):
+        if len(row) <= pg_col:
+            continue
+        try:
+            value = float(row[pg_col])
+        except ValueError:
+            continue
+        if value <= -999:
+            continue
+        stamp_raw = " ".join(row[i].strip() for i in time_cols).strip()
+        stamp = stamp_raw.replace("/", "-").replace(" ", "T")
+        if "T" not in stamp:
+            stamp += "T00:00:00"
+        if not stamp.endswith(("Z", "+00:00")):
+            stamp += "Z"
+        try:
+            observations.append(
+                Observation(f"GLOCAEM_{station.upper()}",
+                            "potential_gradient", stamp, value, "V/m",
+                            retrieved_at=retrieved_at)
+            )
+        except ValueError:
+            continue
+    return observations
