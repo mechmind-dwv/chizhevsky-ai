@@ -1,0 +1,40 @@
+name: glocaem-evora
+
+# Descarga y registro del PG de Évora (GloCAEM/CEDA) con token.
+# Manual: el archivo es histórico (2015-2019), no hay pulso diario.
+on:
+  workflow_dispatch:
+    inputs:
+      inicio:
+        description: "Primer día (AAAA-MM-DD)"
+        required: true
+        default: "2019-01-01"
+      fin:
+        description: "Último día (AAAA-MM-DD)"
+        required: true
+        default: "2019-01-31"
+
+permissions:
+  contents: read
+
+jobs:
+  descargar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Descargar y registrar PG de Évora
+        env:
+          CEDA_TOKEN: ${{ secrets.CEDA_TOKEN }}
+        run: |
+          python scripts/descargar_glocaem.py "${{ inputs.inicio }}" "${{ inputs.fin }}"
+      - name: Publicar registro como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: registro-glocaem-evora
+          path: |
+            data/registro.sqlite
+            data/glocaem/evora/
+          retention-days: 30
