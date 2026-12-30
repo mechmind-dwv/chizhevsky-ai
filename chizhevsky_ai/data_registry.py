@@ -209,7 +209,7 @@ def parse_glocaem_pg(text, station="evora", retrieved_at=""):
     header_idx = None
     for i, line in enumerate(lines):
         low = line.lower()
-        if "potential" in low or ",pg" in low or low.startswith("pg,"):
+        if low.startswith("year,") or "potential_gradient" in low:
             header_idx = i
             break
     if header_idx is None:
@@ -221,6 +221,8 @@ def parse_glocaem_pg(text, station="evora", retrieved_at=""):
         return []
     time_cols = [i for i, c in enumerate(columns)
                  if c in ("date", "time", "timestamp", "datetime")]
+    ymdhms = all(c in columns for c in
+                 ("year", "mon", "day", "hour", "minute", "second"))
     observations = []
     for row in csv.reader(lines[header_idx + 1:]):
         if len(row) <= pg_col:
@@ -231,7 +233,12 @@ def parse_glocaem_pg(text, station="evora", retrieved_at=""):
             continue
         if value <= -999:
             continue
-        stamp_raw = " ".join(row[i].strip() for i in time_cols).strip()
+        if ymdhms:
+            parts = [int(float(row[columns.index(c)])) for c in
+                     ("year", "mon", "day", "hour", "minute", "second")]
+            stamp_raw = "%04d-%02d-%02d %02d:%02d:%02d" % tuple(parts)
+        else:
+            stamp_raw = " ".join(row[i].strip() for i in time_cols).strip()
         stamp = stamp_raw.replace("/", "-").replace(" ", "T")
         if "T" not in stamp:
             stamp += "T00:00:00"
