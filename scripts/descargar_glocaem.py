@@ -12,8 +12,15 @@ import urllib.request
 from datetime import date, timedelta
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from chizhevsky_ai.data_registry import Registry, parse_glocaem_pg
+# Import directo del módulo: el __init__ del paquete arrastra numpy,
+# requests y demás, y el registro no los necesita.
+import importlib.util
+_ruta = Path(__file__).resolve().parent.parent / "chizhevsky_ai" / "data_registry.py"
+_spec = importlib.util.spec_from_file_location("data_registry", _ruta)
+_modulo = importlib.util.module_from_spec(_spec)
+sys.modules["data_registry"] = _modulo
+_spec.loader.exec_module(_modulo)
+Registry, parse_glocaem_pg = _modulo.Registry, _modulo.parse_glocaem_pg
 
 BASE = "https://dap.ceda.ac.uk/badc/glocaem/data/evora/1minute"
 
