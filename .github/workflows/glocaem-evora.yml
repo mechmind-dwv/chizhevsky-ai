@@ -26,7 +26,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Instalar dependencias
-        run: pip install -r requirements.txt
+        run: pip install cryptography
       - name: Descargar y registrar PG de Évora
         env:
           CEDA_TOKEN: ${{ secrets.CEDA_TOKEN }}
