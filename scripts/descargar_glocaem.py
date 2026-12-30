@@ -46,7 +46,8 @@ def descargar_dia(dia: date, token: str, destino: Path) -> Path | None:
 
 
 if __name__ == "__main__":
-    token = os.environ.get("CEDA_TOKEN", "")
+    import re
+    token = re.sub(r"\s+", "", re.sub(r"<[^>]+>", "", os.environ.get("CEDA_TOKEN", "")))
     if not token:
         print("Falta CEDA_TOKEN en el entorno; sin token no se descarga nada.")
         raise SystemExit(2)
