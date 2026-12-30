@@ -64,3 +64,7 @@ if __name__ == "__main__":
             print(f"{dia}: {len(obs)} observaciones, {nuevas} nuevas")
         dia += timedelta(days=1)
     print(f"Total nuevas en el registro: {total}")
+    if total == 0:
+        print("Ningún día descargó: token caducado, secreto mal pegado "
+              "o cuenta sin acceso al dataset GloCAEM en CEDA.")
+        raise SystemExit(1)
