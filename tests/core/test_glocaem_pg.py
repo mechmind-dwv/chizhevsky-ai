@@ -22,3 +22,18 @@ def test_parse_glocaem_pg_descarta_relleno():
 
 def test_parse_glocaem_sin_cabecera_devuelve_vacio():
     assert parse_glocaem_pg("sin,columnas\n1,2\n") == []
+
+
+def test_parse_glocaem_formato_real_evora():
+    # Cabecera real BADC-CSV de Évora (verificada 2026-12-30)
+    texto = """long_name,PG,potential gradient - 5min mean,V/m
+data,
+Year,Mon,Day,Hour,Minute,Second,PG,Jz
+2019,1,2,8,21,0,73.2,
+2019,1,2,8,22,0,75.7,
+enddata,
+"""
+    obs = parse_glocaem_pg(texto)
+    assert len(obs) == 2
+    assert obs[0].timestamp == "2019-01-02T08:21:00Z"
+    assert obs[0].value == 73.2
