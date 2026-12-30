@@ -11,14 +11,17 @@ import urllib.request
 URL = "https://dap.ceda.ac.uk/badc/ARCHIVE_INFO/ACCESS_TEST/RESTRICTED/TOKEN_CHECK"
 
 if __name__ == "__main__":
-    token = os.environ.get("CEDA_TOKEN", "").strip()
+    import re
+    crudo = os.environ.get("CEDA_TOKEN", "")
+    # Al copiar desde la web se cuelan etiquetas HTML, espacios y saltos
+    # de línea en mitad del token: se limpia solo, sin tocar el token.
+    token = re.sub(r"<[^>]+>", "", crudo)
+    token = re.sub(r"\s+", "", token)
     if not token:
         print("Falta CEDA_TOKEN en el entorno.")
         raise SystemExit(1)
-    if "<" in token or " " in token:
-        print("El token trae etiquetas HTML o espacios: pégalo limpio, "
-              "solo el texto que empieza por eyJ...")
-        raise SystemExit(1)
+    if token != crudo.strip():
+        print("Aviso: el secreto traía etiquetas o espacios; limpiado.")
     peticion = urllib.request.Request(
         URL, headers={"Authorization": f"Bearer {token}"})
     try:
