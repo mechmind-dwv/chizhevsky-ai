@@ -6,7 +6,7 @@ on:
     - cron: "17 6 * * *"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: registro-sol-campo-vida
@@ -32,6 +32,14 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python scripts/bot_telegram.py --resumen --db data/registro.sqlite
+      - name: Publicar pulso en la web (registro con poda a 30 días)
+        run: |
+          python scripts/publicar_pulso.py --db data/registro.sqlite --salida pulso.json
+          git config user.name "chizhevsky-ai bot"
+          git config user.email "ia.mechmind@gmail.com"
+          git add pulso.json
+          git diff --cached --quiet || git commit -m "pulso diario $(date -u +%F)"
+          git push
       - name: Guardar registro y panel como artefacto
         uses: actions/upload-artifact@v6
         with:
