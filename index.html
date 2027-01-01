@@ -237,6 +237,42 @@
     </div>
 
     <div class="chart-card">
+      
+      <div class="card" id="cuadro-pulso" style="margin-top:1rem">
+        <h3>Texto del pulso, listo para pegar</h3>
+        <p class="src">Se compone solo con el Kp vivo de NOAA SWPC. El registro de textos copiados vive en tu navegador y se borra solo a los 7 días.</p>
+        <textarea id="pulso-texto" rows="6" style="width:100%;font:inherit" readonly>Cargando Kp de NOAA…</textarea>
+        <p><button id="pulso-copiar" type="button">Copiar texto</button> <span id="pulso-estado" class="dim"></span></p>
+        <ul id="pulso-registro" class="dim"></ul>
+      </div>
+      <script>
+      (function(){
+        var KEY='pulso-registro-v1', DIAS=7;
+        function leer(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
+        function guardar(r){try{localStorage.setItem(KEY,JSON.stringify(r))}catch(e){}}
+        function podar(r){var corte=Date.now()-DIAS*864e5;return r.filter(function(x){return x.t>corte}).slice(-20)}
+        function pintar(){var r=podar(leer());guardar(r);
+          document.getElementById('pulso-registro').innerHTML=r.slice().reverse().map(function(x){
+            return '<li>'+new Date(x.t).toLocaleString('es-ES')+' · Kp '+x.kp+'</li>'}).join('');}
+        fetch('https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json')
+          .then(function(r){return r.json()}).then(function(d){
+            var u=d[d.length-1], kp=parseFloat(u[1]).toFixed(1), cuando=u[0].replace(' ','T')+'Z';
+            window._kp=kp;
+            document.getElementById('pulso-texto').value=
+              '☀️ Pulso Sol–Campo–Vida\nKp planetario: '+kp+' ('+cuando+'). Fuente: NOAA SWPC, observación real.\n'+
+              'Registro Sol-Campo-Vida con procedencia. Sin procedencia no hay dato.\n'+
+              'https://mechmind-dwv.github.io/chizhevsky-ai/';
+          }).catch(function(){document.getElementById('pulso-texto').value='No se pudo leer NOAA ahora; inténtalo en un rato.'});
+        document.getElementById('pulso-copiar').addEventListener('click',function(){
+          var ta=document.getElementById('pulso-texto');ta.select();
+          navigator.clipboard.writeText(ta.value).then(function(){
+            var r=podar(leer());r.push({t:Date.now(),kp:window._kp||'?'});guardar(r);pintar();
+            document.getElementById('pulso-estado').textContent='Copiado y registrado (se borra solo a los 7 días).';
+          });});
+        pintar();
+      })();
+      </script>
+
       <h3>Índice Kp, 23–29 de diciembre de 2026</h3>
       <p class="chart-note">Cada barra es un intervalo de 3 horas observado por NOAA. La línea marca Kp 5, donde empieza la tormenta (G1). Toca una barra para ver su valor.</p>
       <svg id="kpchart" viewBox="0 0 960 300" role="img" aria-label="Gráfico de barras del índice Kp del 23 al 29 de diciembre de 2026, con el máximo de 5,67 en Nochebuena"></svg>
