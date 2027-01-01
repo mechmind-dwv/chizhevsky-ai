@@ -240,7 +240,7 @@
       
       <div class="card" id="cuadro-pulso" style="margin-top:1rem">
         <h3>Texto del pulso, listo para pegar</h3>
-        <p class="src">Se compone solo con el Kp vivo de NOAA SWPC. El registro de textos copiados vive en tu navegador y se borra solo a los 7 días.</p>
+        <p class="src">Se compone solo con el Kp vivo de NOAA SWPC. El bot escribe este texto cada día en el registro de la web, que se borra solo a los 30 días.</p>
         <textarea id="pulso-texto" rows="6" style="width:100%;font:inherit" readonly>Cargando Kp de NOAA…</textarea>
         <p><button id="pulso-copiar" type="button">Copiar texto</button> <span id="pulso-estado" class="dim"></span></p>
         <ul id="pulso-registro" class="dim"></ul>
@@ -254,6 +254,12 @@
         function pintar(){var r=podar(leer());guardar(r);
           document.getElementById('pulso-registro').innerHTML=r.slice().reverse().map(function(x){
             return '<li>'+new Date(x.t).toLocaleString('es-ES')+' · Kp '+x.kp+'</li>'}).join('');}
+        fetch('pulso.json').then(function(r){return r.json()}).then(function(reg){
+            var u=reg[reg.length-1];
+            document.getElementById('pulso-texto').value=u.texto+'\nhttps://mechmind-dwv.github.io/chizhevsky-ai/';
+            document.getElementById('pulso-registro').innerHTML=reg.slice().reverse().map(function(x){
+              return '<li>'+x.fecha+'</li>'}).join('');
+          }).catch(function(){
         fetch('https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json')
           .then(function(r){return r.json()}).then(function(d){
             var u=d[d.length-1], kp=parseFloat(u.Kp!==undefined?u.Kp:u[1]).toFixed(1), cuando=(u.time_tag||u[0]).replace(' ','T')+'Z';
@@ -262,7 +268,7 @@
               '☀️ Pulso Sol–Campo–Vida\nKp planetario: '+kp+' ('+cuando+'). Fuente: NOAA SWPC, observación real.\n'+
               'Registro Sol-Campo-Vida con procedencia. Sin procedencia no hay dato.\n'+
               'https://mechmind-dwv.github.io/chizhevsky-ai/';
-          }).catch(function(){document.getElementById('pulso-texto').value='No se pudo leer NOAA ahora; inténtalo en un rato.'});
+          }).catch(function(){document.getElementById('pulso-texto').value='No se pudo leer NOAA ahora; inténtalo en un rato.'});});
         document.getElementById('pulso-copiar').addEventListener('click',function(){
           var ta=document.getElementById('pulso-texto');ta.select();
           navigator.clipboard.writeText(ta.value).then(function(){
