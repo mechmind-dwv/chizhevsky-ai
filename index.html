@@ -256,7 +256,7 @@
             return '<li>'+new Date(x.t).toLocaleString('es-ES')+' · Kp '+x.kp+'</li>'}).join('');}
         fetch('https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json')
           .then(function(r){return r.json()}).then(function(d){
-            var u=d[d.length-1], kp=parseFloat(u[1]).toFixed(1), cuando=u[0].replace(' ','T')+'Z';
+            var u=d[d.length-1], kp=parseFloat(u.Kp!==undefined?u.Kp:u[1]).toFixed(1), cuando=(u.time_tag||u[0]).replace(' ','T')+'Z';
             window._kp=kp;
             document.getElementById('pulso-texto').value=
               '☀️ Pulso Sol–Campo–Vida\nKp planetario: '+kp+' ('+cuando+'). Fuente: NOAA SWPC, observación real.\n'+
